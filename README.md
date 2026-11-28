@@ -1,71 +1,92 @@
-# scriptdock README
+# Cmdrivo
 
-This is the README for your extension "scriptdock". After writing up a brief description, we recommend including the following sections.
+**Discover and run project scripts directly from VS Code.**
+
+Cmdrivo is a lightweight Visual Studio Code extension that automatically discovers scripts from `package.json` files across your workspace and lets you execute them directly from the Explorer sidebar.
+
+No need to navigate through directories or manually type commands every time.
 
 ## Features
 
-Describe specific features of your extension including screenshots of your extension in action. Image paths are relative to this README file.
+- **Automatic Script Discovery** — Finds `package.json` files across your workspace.
+- **One-Click Execution** — Run scripts directly from the Explorer sidebar.
+- **Multi-Project Support** — Discover scripts from multiple projects and nested directories.
+- **Automatic Refresh** — Updates the script list when a `package.json` file is created, changed, or deleted.
+- **Package Manager Detection** — Detects npm, pnpm, Yarn, and Bun using project lockfiles.
+- **Correct Working Directory** — Executes each script from its corresponding project directory.
 
-For example if there is an image subfolder under your extension project workspace:
+## Preview
 
-\!\[feature X\]\(images/feature-x.png\)
+![Cmdrivo Preview](media/cmdrivo-preview.png)
 
-> Tip: Many popular extensions utilize animations. This is an excellent way to show off your extension! We recommend short, focused animations that are easy to follow.
+## Supported Package Managers
 
-## Requirements
+| Package Manager | Execution Command |
+|---|---|
+| npm | `npm run dev` |
+| pnpm | `pnpm run dev` |
+| Yarn | `yarn dev` |
+| Bun | `bun run dev` |
 
-If you have any requirements or dependencies, add a section describing those and how to install and configure them.
+Package manager detection is based on lockfiles found in the project directory. npm execution has been tested; other package managers are implemented but still require testing.
 
-## Extension Settings
+## Getting Started
 
-Include if your extension adds any VS Code settings through the `contributes.configuration` extension point.
+1. Open a project or workspace containing one or more `package.json` files.
+2. Find **Cmdrivo** in the VS Code Explorer sidebar.
+3. Expand a project folder to see its available scripts.
+4. Click a script to execute it in the appropriate terminal.
 
-For example:
+## Example
 
-This extension contributes the following settings:
+For a project containing:
 
-* `myExtension.enable`: Enable/disable this extension.
-* `myExtension.thing`: Set to `blah` to do something.
+```json
+{
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  }
+}
+```
 
-## Known Issues
+Cmdrivo automatically discovers these scripts and makes them available in the Explorer sidebar.
 
-Calling out known issues can help limit users opening duplicate issues against your extension.
+## Development Setup
 
-## Release Notes
+Want to contribute or run Cmdrivo locally?
 
-Users appreciate release notes as you update your extension.
+```bash
+git clone https://github.com/Emil-Binoy/Cmdrivo-VSC-extension
+cd Cmdrivo-VSC-extension
+npm install
+npm run compile
+```
 
-### 1.0.0
+Press `F5` in VS Code to launch the Extension Development Host.
 
-Initial release of ...
+## Tech Stack
 
-### 1.0.1
+- TypeScript
+- Visual Studio Code Extension API
+- Node.js
+- esbuild
 
-Fixed issue #.
+## Roadmap
 
-### 1.1.0
+- [ ] Improve package manager detection and workspace handling.
+- [ ] Add better script execution error handling.
+- [ ] Improve empty-state guidance.
+- [ ] Add comprehensive tests.
+- [ ] Publish to the Visual Studio Code Marketplace.
 
-Added features X, Y, and Z.
+## Contributing
 
----
+Contributions, suggestions, and bug reports are welcome.
 
-## Following extension guidelines
+Feel free to open an issue or submit a pull request.
 
-Ensure that you've read through the extensions guidelines and follow the best practices for creating your extension.
+## License
 
-* [Extension Guidelines](https://code.visualstudio.com/api/references/extension-guidelines)
-
-## Working with Markdown
-
-You can author your README using Visual Studio Code. Here are some useful editor keyboard shortcuts:
-
-* Split the editor (`Cmd+\` on macOS or `Ctrl+\` on Windows and Linux).
-* Toggle preview (`Shift+Cmd+V` on macOS or `Shift+Ctrl+V` on Windows and Linux).
-* Press `Ctrl+Space` (Windows, Linux, macOS) to see a list of Markdown snippets.
-
-## For more information
-
-* [Visual Studio Code's Markdown Support](http://code.visualstudio.com/docs/languages/markdown)
-* [Markdown Syntax Reference](https://help.github.com/articles/markdown-basics/)
-
-**Enjoy!**
+License information will be added before the public release.

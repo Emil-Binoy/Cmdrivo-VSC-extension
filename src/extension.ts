@@ -54,7 +54,7 @@ class ScriptProvider implements vscode.TreeDataProvider<ScriptNode> {
 
     if (element.scriptName && element.packageJsonPath) {
       item.command = {
-        command: "scriptdock.runScript",
+        command: "cmdrivo.runScript",
         title: "Run Script",
         arguments: [element.packageJsonPath, element.scriptName],
       };
@@ -130,7 +130,7 @@ class ScriptProvider implements vscode.TreeDataProvider<ScriptNode> {
           children: scriptNodes,
         });
       } catch (error) {
-        console.error(`ScriptDock: Could not read ${file.fsPath}`, error);
+        console.error(`cmdrivo: Could not read ${file.fsPath}`, error);
       }
     }
 
@@ -144,7 +144,7 @@ export function activate(context: vscode.ExtensionContext) {
   const provider = new ScriptProvider();
 
   const runScriptCommand = vscode.commands.registerCommand(
-    "scriptdock.runScript",
+    "cmdrivo.runScript",
     (packageJsonPath: string, scriptName: string) => {
       const workingDirectory = path.dirname(packageJsonPath);
 
@@ -170,7 +170,7 @@ export function activate(context: vscode.ExtensionContext) {
       }
 
       const terminal = vscode.window.createTerminal({
-        name: `ScriptDock: ${scriptName}`,
+        name: `cmdrivo: ${scriptName}`,
         cwd: workingDirectory,
       });
 
@@ -179,12 +179,12 @@ export function activate(context: vscode.ExtensionContext) {
     },
   );
 
-  const treeView = vscode.window.createTreeView("scriptdock.scripts", {
+  const treeView = vscode.window.createTreeView("cmdrivo.scripts", {
     treeDataProvider: provider,
   });
 
   const refreshCommand = vscode.commands.registerCommand(
-    "scriptdock.refresh",
+    "cmdrivo.refresh",
     () => provider.refresh(),
   );
 

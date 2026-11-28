@@ -1,5 +1,25 @@
 import * as vscode from "vscode";
 import * as path from "node:path";
+import * as fs from "node:fs";
+
+function detectPackageManager(projectDirectory: string): string {
+  if (fs.existsSync(path.join(projectDirectory, "pnpm-lock.yaml"))) {
+    return "pnpm";
+  }
+
+  if (fs.existsSync(path.join(projectDirectory, "yarn.lock"))) {
+    return "yarn";
+  }
+
+  if (
+    fs.existsSync(path.join(projectDirectory, "bun.lock")) ||
+    fs.existsSync(path.join(projectDirectory, "bun.lockb"))
+  ) {
+    return "bun";
+  }
+
+  return "npm";
+}
 
 interface ScriptNode {
   label: string;
@@ -128,13 +148,34 @@ export function activate(context: vscode.ExtensionContext) {
     (packageJsonPath: string, scriptName: string) => {
       const workingDirectory = path.dirname(packageJsonPath);
 
+      const packageManager = detectPackageManager(workingDirectory);
+
+      let command: string;
+
+      switch (packageManager) {
+        case "pnpm":
+          command = `pnpm run "${scriptName}"`;
+          break;
+
+        case "yarn":
+          command = `yarn "${scriptName}"`;
+          break;
+
+        case "bun":
+          command = `bun run "${scriptName}"`;
+          break;
+
+        default:
+          command = `npm run "${scriptName}"`;
+      }
+
       const terminal = vscode.window.createTerminal({
         name: `ScriptDock: ${scriptName}`,
         cwd: workingDirectory,
       });
 
       terminal.show();
-      terminal.sendText(`npm run "${scriptName}"`);
+      terminal.sendText(command);
     },
   );
 
